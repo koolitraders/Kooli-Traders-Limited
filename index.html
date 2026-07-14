@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kooli Traders Limited — Wholesale Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1720;
+    --panel:#16212C;
+    --panel-2:#1C2A37;
+    --gold:#D4A24C;
+    --gold-soft:#B78A3E;
+    --teal:#3E8383;
+    --ink:#ECE8DD;
+    --ink-dim:#9BA7B0;
+    --rule:#2A3743;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* ===== Header / Manifest hero ===== */
+  header.hero{
+    border-bottom:1px solid var(--rule);
+    padding:2.5rem 6vw 3rem;
+    position:relative;
+  }
+  .manifest-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:1rem;
+    margin-bottom:2.5rem;
+  }
+  .brandmark{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.15em;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  .doc-meta{
+    font-family:'Space Mono',monospace;
+    font-size:.7rem;
+    color:var(--ink-dim);
+    text-align:right;
+    line-height:1.7;
+  }
+  h1.title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(2.4rem,6vw,4.4rem);
+    letter-spacing:-.01em;
+    max-width:16ch;
+  }
+  .title em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold);
+  }
+  .hero-sub{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:3rem;
+    margin-top:2rem;
+    align-items:end;
+  }
+  .hero-copy{
+    color:var(--ink-dim);
+    font-size:1rem;
+    max-width:46ch;
+  }
+  .hero-stats{
+    display:flex;
+    gap:2.2rem;
+    font-family:'Space Mono',monospace;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+  }
+  .stat{text-align:right;}
+  .stat .num{font-size:1.6rem;color:var(--gold);display:block;}
+  .stat .lbl{font-size:.65rem;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em;}
+
+  /* ===== Category nav ===== */
+  nav.toc{
+    display:flex;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--rule);
+    background:var(--panel);
+  }
+  nav.toc a{
+    padding:1rem 1.6rem;
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    border-right:1px solid var(--rule);
+    transition:color .2s, background .2s;
+  }
+  nav.toc a:hover{color:var(--gold);background:var(--panel-2);}
+
+  /* ===== Category sections ===== */
+  section.category{
+    padding:4rem 6vw;
+    border-bottom:1px solid var(--rule);
+  }
+  section.category:nth-of-type(even){background:var(--panel);}
+  .cat-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:1rem;
+    margin-bottom:.5rem;
+    border-bottom:2px solid var(--gold);
+    padding-bottom:1rem;
+  }
+  .cat-code{
+    font-family:'Space Mono',monospace;
+    font-size:.75rem;
+    color:var(--gold);
+    letter-spacing:.1em;
+  }
+  h2.cat-name{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(1.8rem,3.5vw,2.6rem);
+  }
+  .cat-desc{
+    color:var(--ink-dim);
+    max-width:60ch;
+    margin:1rem 0 2.2rem;
+    font-size:.95rem;
+  }
+
+  /* ===== Product ledger table ===== */
+  .ledger{
+    width:100%;
+    border-collapse:collapse;
+  }
+  .ledger thead th{
+    text-align:left;
+    font-family:'Space Mono',monospace;
+    font-size:.65rem;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--ink-dim);
+    padding:.6rem .5rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .price{
+    font-family:'Space Mono',monospace;
+    color:var(--ink);
+    font-size:.85rem;
+    white-space:nowrap;
+  }
+  .price small{color:var(--ink-dim);font-size:.68rem;display:block;}
+  .price-note{
+    margin-top:1.2rem;
+    font-size:.75rem;
+    color:var(--ink-dim);
+    font-family:'Space Mono',monospace;
+    border-top:1px solid var(--rule);
+    padding-top:.8rem;
+  }
+  .ledger tbody tr{
+    border-bottom:1px solid var(--rule);
+    transition:background .15s;
+  }
+  .ledger tbody tr:hover{background:rgba(212,162,76,.06);}
+  .ledger td{
+    padding:1rem .5rem;
+    vertical-align:top;
+    font-size:.92rem;
+  }
+  .sku{
+    font-family:'Space Mono',monospace;
+    color:var(--gold-soft);
+    font-size:.75rem;
+    white-space:nowrap;
+  }
+  .pname{font-weight:600;}
+  .ptag{
+    font-size:.72rem;
+    color:var(--teal);
+    font-family:'Space Mono',monospace;
+  }
+  .moq{
+    font-family:'Space Mono',monospace;
+    color:var(--ink-dim);
+    font-size:.8rem;
+    white-space:nowrap;
+  }
+  .status{
+    font-family:'Space Mono',monospace;
+    font-size:.68rem;
+    letter-spacing:.05em;
+    padding:.2rem .55rem;
+    border:1px solid var(--gold-soft);
+    color:var(--gold);
+    border-radius:2px;
+    white-space:nowrap;
+  }
+
+  @media (max-width:760px){
+    .hero-sub{grid-template-columns:1fr;gap:1.2rem;}
+    .hero-stats{justify-content:flex-start;}
+    .stat{text-align:left;}
+    .ledger thead{display:none;}
+    .ledger, .ledger tbody, .ledger tr, .ledger td{display:block;width:100%;}
+    .ledger tr{padding:1rem 0;}
+    .ledger td{padding:.15rem .5rem;}
+    .sku{margin-bottom:.2rem;}
+    .price{margin-top:.3rem;}
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    padding:3rem 6vw;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1.5rem;
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    color:var(--ink-dim);
+  }
+  footer .col b{color:var(--ink);display:block;margin-bottom:.4rem;font-size:.75rem;letter-spacing:.05em;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="manifest-top">
+    <div class="brandmark">Kooli Traders Limited</div>
+    <div class="doc-meta">
+      Wholesale Catalog · Ed. 01<br>
+      Gujrat, Pakistan → Global<br>
+      Ref. KTL/CAT/2026
+    </div>
+  </div>
+  <h1 class="title">Sourced for volume.<br><em>Built for brands.</em></h1>
+  <div class="hero-sub">
+    <p class="hero-copy">Kooli Traders Limited supplies wholesalers, distributors and private-label brands across five core categories. Every line below is available for bulk order — request pricing and MOQ terms per SKU.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="num">05</span><span class="lbl">Categories</span></div>
+      <div class="stat"><span class="num">48</span><span class="lbl">SKUs listed</span></div>
+      <div class="stat"><span class="num">UK</span><span class="lbl">Priority market</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#pets">01 · Pets</a>
+  <a href="#sports">02 · Sports &amp; Outdoor</a>
+  <a href="#cosmetic">03 · Cosmetic</a>
+  <a href="#decor">04 · Home &amp; Decor</a>
+  <a href="#electronics">05 · Electronics</a>
+</nav>
+
+<!-- ===================== PETS ===================== -->
+<section class="category" id="pets">
+  <div class="cat-head">
+    <div>
+      <div class="cat-code">Category 01</div>
+      <h2 class="cat-name">Pets</h2>
+    </div>
+  </div>
+  <p class="cat-desc">Pet food led range, weighted toward the UK's highest-turnover dog and cat food brands — the segment retailers reorder most often.</p>
+  <table class="ledger">
+    <thead><tr><th>SKU</th><th>Product</th><th>Notes</th><th>Price (UK retail ref.)</th><th>MOQ</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="sku">PET-001</td><td><div class="pname">Butcher's Wet Dog Food, mixed cases</div><div class="ptag">Dog · UK's top-selling wet dog food brand</div></td><td>Cereal & gluten free</td><td class="price">£4.90 – £7.35<small>per multipack, Tesco</small></td><td class="moq">200 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-002</td><td><div class="pname">Purina Felix Wet Cat Food, mixed cases</div><div class="ptag">Cat · UK's most popular cat food brand</div></td><td>Pouch & tin formats</td><td class="price">£4.75 – £18.75<small>per multipack, Tesco</small></td><td class="moq">200 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-003</td><td><div class="pname">Pedigree Dry & Wet Dog Food</div><div class="ptag">Dog · Mass-market staple</div></td><td>Puppy & adult lines</td><td class="price">£3.50 – £6.00<small>per pack, supermarket avg.</small></td><td class="moq">150 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-004</td><td><div class="pname">Whiskas Wet & Dry Cat Food</div><div class="ptag">Cat · High repeat-purchase rate</div></td><td>Adult & kitten lines</td><td class="price">£4.75 – £6.50<small>per multipack, Tesco</small></td><td class="moq">150 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-005</td><td><div class="pname">Purina ONE Dry Dog Food</div><div class="ptag">Dog · Science-backed, vet recommended</div></td><td>Multiple protein options</td><td class="price">£15.00 – £18.75<small>per 3–3.5kg bag, Tesco</small></td><td class="moq">100 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-006</td><td><div class="pname">Wagg Complete Dry Dog Food</div><div class="ptag">Dog · Budget/value tier, high volume</div></td><td>15kg bulk bags</td><td class="price">£10.00 – £15.00<small>per 12–15kg bag, typical</small></td><td class="moq">100 bags</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-007</td><td><div class="pname">Harringtons Dry Dog Food</div><div class="ptag">Dog · Widely stocked value-premium</div></td><td>Grain-free options</td><td class="price">£12.00 – £18.00<small>per 12–15kg bag, typical</small></td><td class="moq">100 bags</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-008</td><td><div class="pname">James Wellbeloved Hypoallergenic Dog Food</div><div class="ptag">Dog · Allergy/sensitivity segment</div></td><td>No artificial additives</td><td class="price">£20.00 – £30.00<small>per 15kg bag, premium tier</small></td><td class="moq">80 bags</td><td><span class="status">Pre-order</span></td></tr>
+      <tr><td class="sku">PET-009</td><td><div class="pname">Burns Pet Nutrition Dry Food</div><div class="ptag">Dog & Cat · Vet-formulated</div></td><td>Clear ingredient lists</td><td class="price">£3.50 – £5.00<small>per kg, brand-listed</small></td><td class="moq">80 bags</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-010</td><td><div class="pname">Forthglade Natural Wet Dog Food</div><div class="ptag">Dog · Fast-growing natural segment</div></td><td>Grain-free trays</td><td class="price">£1.20 – £1.80<small>per tray, typical</small></td><td class="moq">150 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-011</td><td><div class="pname">Lily's Kitchen Wet & Dry Cat/Dog Food</div><div class="ptag">Dog & Cat · Premium presentation tier</div></td><td>Grain-free recipes</td><td class="price">£4.00 – £7.00<small>per day feeding cost</small></td><td class="moq">100 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-012</td><td><div class="pname">IAMS Dry Cat & Dog Food</div><div class="ptag">Cat & Dog · Established international brand</div></td><td>Life-stage formulas</td><td class="price">£10.00 – £20.00<small>per bag, typical</small></td><td class="moq">100 bags</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-013</td><td><div class="pname">Dreamies Cat Treats, multipack</div><div class="ptag">Cat · Top-selling treat SKU in UK</div></td><td>Multiple flavour mixes</td><td class="price">£2.50 – £4.00<small>per multipack</small></td><td class="moq">300 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-014</td><td><div class="pname">Adjustable Pet Harness & Lead Set</div><div class="ptag">Dog accessories · Non-food, cross-sell</div></td><td>S/M/L size runs</td><td class="price">£8.00 – £15.00<small>typical UK retail</small></td><td class="moq">120 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">PET-015</td><td><div class="pname">Interactive Slow-Feed Pet Bowl</div><div class="ptag">Dog & Cat · Wellness trend item</div></td><td>BPA-free plastic</td><td class="price">£6.00 – £12.00<small>typical UK retail</small></td><td class="moq">150 units</td><td><span class="status">In stock</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== SPORTS & OUTDOOR ===================== -->
+<section class="category" id="sports">
+  <div class="cat-head">
+    <div>
+      <div class="cat-code">Category 02</div>
+      <h2 class="cat-name">Sports &amp; Outdoor</h2>
+    </div>
+  </div>
+  <p class="cat-desc">Fitness, camping and everyday-active gear for independent sports retailers and outdoor specialists.</p>
+  <table class="ledger">
+    <thead><tr><th>SKU</th><th>Product</th><th>Notes</th><th>Price (UK retail ref.)</th><th>MOQ</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="sku">SPT-001</td><td><div class="pname">Non-Slip Yoga Mat, 6mm</div></td><td>Assorted colourways</td><td class="price">£8.00 – £18.00<small>typical UK retail</small></td><td class="moq">100 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">SPT-002</td><td><div class="pname">Resistance Band Set (5-piece)</div></td><td>With carry pouch</td><td class="price">£10.00 – £20.00<small>typical UK retail</small></td><td class="moq">150 sets</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">SPT-003</td><td><div class="pname">2-Person Camping Tent</div></td><td>Waterproof, quick-pitch</td><td class="price">£30.00 – £60.00<small>typical UK retail</small></td><td class="moq">50 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">SPT-004</td><td><div class="pname">Insulated Stainless Steel Water Bottle</div></td><td>750ml, keeps cold 24h</td><td class="price">£10.00 – £18.00<small>typical UK retail</small></td><td class="moq">200 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">SPT-005</td><td><div class="pname">40L Hiking Daypack</div></td><td>Rain cover included</td><td class="price">£25.00 – £45.00<small>typical UK retail</small></td><td class="moq">80 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">SPT-006</td><td><div class="pname">Adjustable Dumbbell Set</div></td><td>2.5–24kg range</td><td class="price">£60.00 – £120.00<small>typical UK retail</small></td><td class="moq">40 sets</td><td><span class="status">Pre-order</span></td></tr>
+      <tr><td class="sku">SPT-007</td><td><div class="pname">Size 5 Match Football</div></td><td>FIFA-standard stitching</td><td class="price">£10.00 – £20.00<small>typical UK retail</small></td><td class="moq">150 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">SPT-008</td><td><div class="pname">Foldable Camping Chair</div></td><td>With cup holder & pouch</td><td class="price">£15.00 – £30.00<small>typical UK retail</small></td><td class="moq">100 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">SPT-009</td><td><div class="pname">Fitness Tracker Watch</div></td><td>Heart-rate + step count</td><td class="price">£20.00 – £40.00<small>typical UK retail</small></td><td class="moq">100 units</td><td><span class="status">In stock</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== COSMETIC ===================== -->
+<section class="category" id="cosmetic">
+  <div class="cat-head">
+    <div>
+      <div class="cat-code">Category 03</div>
+      <h2 class="cat-name">Cosmetic</h2>
+    </div>
+  </div>
+  <p class="cat-desc">Skincare and beauty essentials suited to salons, pharmacies and online beauty resellers.</p>
+  <table class="ledger">
+    <thead><tr><th>SKU</th><th>Product</th><th>Notes</th><th>Price (UK retail ref.)</th><th>MOQ</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="sku">COS-001</td><td><div class="pname">Vitamin C Brightening Serum</div></td><td>30ml, dropper bottle</td><td class="price">£8.00 – £18.00<small>typical UK retail</small></td><td class="moq">300 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">COS-002</td><td><div class="pname">Hydrating Sheet Mask, 10-pack</div></td><td>Assorted formulas</td><td class="price">£6.00 – £12.00<small>typical UK retail</small></td><td class="moq">200 packs</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">COS-003</td><td><div class="pname">Professional Makeup Brush Set</div></td><td>12-piece, vegan bristles</td><td class="price">£12.00 – £25.00<small>typical UK retail</small></td><td class="moq">150 sets</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">COS-004</td><td><div class="pname">Tinted Lip Balm, 3-pack</div></td><td>SPF15, assorted shades</td><td class="price">£6.00 – £10.00<small>typical UK retail</small></td><td class="moq">250 packs</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">COS-005</td><td><div class="pname">Argan Oil Hair Serum</div></td><td>100ml</td><td class="price">£8.00 – £15.00<small>typical UK retail</small></td><td class="moq">200 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">COS-006</td><td><div class="pname">Micellar Cleansing Water</div></td><td>400ml, fragrance-free option</td><td class="price">£4.00 – £8.00<small>typical UK retail</small></td><td class="moq">180 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">COS-007</td><td><div class="pname">Matte Liquid Lipstick Set (6 shades)</div></td><td>Transfer-resistant formula</td><td class="price">£15.00 – £25.00<small>typical UK retail</small></td><td class="moq">150 sets</td><td><span class="status">Pre-order</span></td></tr>
+      <tr><td class="sku">COS-008</td><td><div class="pname">Charcoal Deep-Clean Face Wash</div></td><td>150ml</td><td class="price">£5.00 – £10.00<small>typical UK retail</small></td><td class="moq">200 units</td><td><span class="status">In stock</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== HOME & DECOR ===================== -->
+<section class="category" id="decor">
+  <div class="cat-head">
+    <div>
+      <div class="cat-code">Category 04</div>
+      <h2 class="cat-name">Home &amp; Decor</h2>
+    </div>
+  </div>
+  <p class="cat-desc">Everyday home styling and organisation products for interiors and general merchandise retailers.</p>
+  <table class="ledger">
+    <thead><tr><th>SKU</th><th>Product</th><th>Notes</th><th>Price (UK retail ref.)</th><th>MOQ</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="sku">DEC-001</td><td><div class="pname">Warm White LED String Lights, 10m</div></td><td>Indoor/outdoor rated</td><td class="price">£8.00 – £15.00<small>typical UK retail</small></td><td class="moq">200 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">DEC-002</td><td><div class="pname">Linen-Blend Cushion Covers, set of 2</div></td><td>45x45cm, assorted colours</td><td class="price">£8.00 – £16.00<small>typical UK retail</small></td><td class="moq">250 sets</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">DEC-003</td><td><div class="pname">Scented Soy Wax Candle</div></td><td>200g, 40hr burn time</td><td class="price">£6.00 – £14.00<small>typical UK retail</small></td><td class="moq">200 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">DEC-004</td><td><div class="pname">Woven Storage Basket, 3-piece set</div></td><td>Nested sizes</td><td class="price">£15.00 – £30.00<small>typical UK retail</small></td><td class="moq">120 sets</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">DEC-005</td><td><div class="pname">Framed Abstract Wall Art, set of 3</div></td><td>Canvas print</td><td class="price">£20.00 – £40.00<small>typical UK retail</small></td><td class="moq">100 sets</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">DEC-006</td><td><div class="pname">Ceramic Kitchen Canister Set</div></td><td>3-piece, airtight lids</td><td class="price">£15.00 – £25.00<small>typical UK retail</small></td><td class="moq">150 sets</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">DEC-007</td><td><div class="pname">Faux Fur Throw Blanket</div></td><td>130x160cm</td><td class="price">£15.00 – £30.00<small>typical UK retail</small></td><td class="moq">150 units</td><td><span class="status">Pre-order</span></td></tr>
+      <tr><td class="sku">DEC-008</td><td><div class="pname">Bamboo Bathroom Organiser Tray</div></td><td>Water-resistant coating</td><td class="price">£10.00 – £18.00<small>typical UK retail</small></td><td class="moq">180 units</td><td><span class="status">In stock</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== ELECTRONICS ===================== -->
+<section class="category" id="electronics">
+  <div class="cat-head">
+    <div>
+      <div class="cat-code">Category 05</div>
+      <h2 class="cat-name">Electronics</h2>
+    </div>
+  </div>
+  <p class="cat-desc">Fast-moving consumer electronics accessories with consistent reorder demand.</p>
+  <table class="ledger">
+    <thead><tr><th>SKU</th><th>Product</th><th>Notes</th><th>Price (UK retail ref.)</th><th>MOQ</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="sku">ELC-001</td><td><div class="pname">True Wireless Earbuds</div></td><td>Bluetooth 5.3, charging case</td><td class="price">£15.00 – £40.00<small>typical UK retail</small></td><td class="moq">200 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">ELC-002</td><td><div class="pname">20W USB-C Fast Charger</div></td><td>UK 3-pin plug</td><td class="price">£8.00 – £15.00<small>typical UK retail</small></td><td class="moq">300 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">ELC-003</td><td><div class="pname">Portable Bluetooth Speaker</div></td><td>IPX6 water resistant</td><td class="price">£15.00 – £35.00<small>typical UK retail</small></td><td class="moq">150 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">ELC-004</td><td><div class="pname">Smart Watch, fitness edition</div></td><td>Heart-rate & sleep tracking</td><td class="price">£25.00 – £60.00<small>typical UK retail</small></td><td class="moq">100 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">ELC-005</td><td><div class="pname">10,000mAh Power Bank</div></td><td>Dual USB-A + USB-C output</td><td class="price">£12.00 – £25.00<small>typical UK retail</small></td><td class="moq">200 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">ELC-006</td><td><div class="pname">LED Desk Lamp, dimmable</div></td><td>USB-powered, 3 colour modes</td><td class="price">£12.00 – £22.00<small>typical UK retail</small></td><td class="moq">150 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">ELC-007</td><td><div class="pname">Phone Ring Light with Tripod</div></td><td>For content creators</td><td class="price">£15.00 – £30.00<small>typical UK retail</small></td><td class="moq">120 units</td><td><span class="status">In stock</span></td></tr>
+      <tr><td class="sku">ELC-008</td><td><div class="pname">Wireless Charging Pad, 15W</div></td><td>Qi-compatible</td><td class="price">£8.00 – £18.00<small>typical UK retail</small></td><td class="moq">200 units</td><td><span class="status">Pre-order</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="category" id="notes" style="padding-top:2.5rem;padding-bottom:2.5rem;">
+  <div class="cat-head" style="border-bottom:1px solid var(--rule);">
+    <div>
+      <div class="cat-code">Reference notes</div>
+      <h2 class="cat-name" style="font-size:1.5rem;">Pricing &amp; product images</h2>
+    </div>
+  </div>
+  <p class="cat-desc" style="margin-bottom:.6rem;">Prices shown are <b style="color:var(--ink)">UK retail reference ranges</b>, checked against current UK supermarket and marketplace listings (Tesco, Amazon UK) — these are what your end customer pays, not your wholesale cost. Your actual buy price will come from the supplier/manufacturer quote per SKU, and should sit well below these figures to leave you margin.</p>
+  <p class="cat-desc">Product photography from brand websites and retailers is copyrighted and can't be copied onto this site. To add real images legally: (1) request official product images/press kits directly from each brand or your supplier — most provide these free for approved resellers, (2) take your own photos once stock is in hand, or (3) use stock photo sites with commercial licenses (e.g. Unsplash, Pexels) for generic category shots.</p>
+</section>
+
+<footer>
+  <div class="col"><b>Kooli Traders Limited</b>Gujrat, Punjab, Pakistan</div>
+  <div class="col"><b>Trading terms</b>FOB / bulk export · pricing on request per SKU</div>
+  <div class="col"><b>Catalog</b>Edition 01 · 2026</div>
+</footer>
+
+</body>
+</html>
